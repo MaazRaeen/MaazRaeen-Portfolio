@@ -67,30 +67,45 @@ export default function Header() {
       </nav>
       
       {/* Mobile menu */}
-      <div className={`lg:hidden ${mobileMenuOpen ? 'fixed inset-0 z-50' : 'hidden'}`}>
-        <div className="fixed inset-0 bg-black/20" onClick={() => setMobileMenuOpen(false)} />
-        <div className={`fixed inset-y-0 right-0 z-50 w-full overflow-y-auto px-6 py-6 sm:max-w-sm transition-colors duration-200 ${
-          theme === 'dark' ? 'bg-gray-900' : 'bg-white'
+      <div 
+        className={`lg:hidden ${mobileMenuOpen ? 'fixed inset-0 z-50' : 'hidden'}`}
+        role="dialog"
+        aria-modal="true"
+      >
+        <div 
+          className="fixed inset-0 bg-black/40 backdrop-blur-sm" 
+          onClick={() => setMobileMenuOpen(false)} 
+        />
+        <div className={`fixed inset-y-0 right-0 z-50 w-full overflow-y-auto px-6 py-4 sm:max-w-sm transition-all duration-300 transform ${
+          mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
+        } ${
+          theme === 'dark' ? 'bg-gray-900 border-l border-gray-800' : 'bg-white border-l border-gray-200'
         }`}>
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between mb-8">
             <Link 
               to="home" 
-              className="text-xl font-bold text-primary"
+              className={`text-xl font-bold transition-colors duration-200 ${
+                theme === 'dark' ? 'text-[#3b82f6]' : 'text-primary'
+              }`}
+              onClick={() => setMobileMenuOpen(false)}
             >
               Maaz
             </Link>
             <button
               type="button"
-              className={`-m-2.5 rounded-md p-2.5 ${
-                theme === 'dark' ? 'text-gray-400 hover:text-gray-300' : 'text-gray-700 hover:text-gray-900'
+              className={`p-2 rounded-lg transition-colors duration-200 ${
+                theme === 'dark' 
+                  ? 'text-gray-400 hover:text-gray-200 hover:bg-gray-800' 
+                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
               }`}
               onClick={() => setMobileMenuOpen(false)}
+              aria-label="Close menu"
             >
               <XMarkIcon className="h-6 w-6" aria-hidden="true" />
             </button>
           </div>
-          <div className="mt-6 flow-root">
-            <div className="space-y-2 py-6">
+          <div className="mt-2">
+            <div className="flex flex-col gap-1">
               {navigation.map((item) => (
                 <Link
                   key={item.name}
@@ -98,16 +113,19 @@ export default function Header() {
                   spy={true}
                   smooth={true}
                   offset={-100}
-                  className={`block px-3 py-2 text-base font-semibold leading-7 rounded-lg cursor-pointer transition-colors duration-200 ${
+                  className={`px-4 py-3 text-base font-medium rounded-lg cursor-pointer transition-all duration-200 ${
                     theme === 'dark'
-                      ? 'text-gray-300 hover:bg-gray-800'
-                      : 'text-gray-900 hover:bg-gray-50'
+                      ? 'text-gray-200 hover:bg-gray-800 hover:text-[#3b82f6]'
+                      : 'text-gray-800 hover:bg-gray-100 hover:text-primary'
                   }`}
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   {item.name}
                 </Link>
               ))}
+            </div>
+            <div className="mt-8 flex justify-center">
+              <ThemeToggle />
             </div>
           </div>
         </div>

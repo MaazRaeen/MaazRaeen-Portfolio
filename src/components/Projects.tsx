@@ -1,4 +1,5 @@
 import ProjectCard from './ProjectCard';
+import { useTheme } from '../context/ThemeContext';
 
 const projects = [
   {
@@ -46,10 +47,16 @@ const projects = [
 ];
 
 export default function Projects() {
+  const { theme } = useTheme();
+
   return (
-    <section id="projects" className="py-20 bg-gray-50">
+    <section id="projects" className={`py-20 transition-colors duration-300 ${
+      theme === 'dark' ? 'bg-[#1e1e2f]' : 'bg-gray-50'
+    }`}>
       <div className="container">
-        <h2 className="section-title">Featured Projects</h2>
+        <h2 className={`section-title mb-12 ${
+          theme === 'dark' ? 'text-[#10b981]' : 'text-gray-900'
+        }`}>Featured Projects</h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((project) => (
             <ProjectCard key={project.title} {...project} />
