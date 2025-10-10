@@ -1,5 +1,6 @@
 import { Link } from 'react-scroll';
 import { motion } from 'framer-motion';
+import MaazImg from '../assets/MaazImg.jpg';
 
 export default function Hero() {
   return (
@@ -48,8 +49,9 @@ export default function Hero() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="mt-12"
           >
+            
             <img
-              src="/avatar-placeholder.jpg"
+              src={MaazImg}
               alt="Maaz"
               className="w-48 h-48 rounded-full mx-auto object-cover border-4 border-primary"
             />
