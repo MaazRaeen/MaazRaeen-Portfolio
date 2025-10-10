@@ -21,14 +21,14 @@ export default function Contact() {
 
     try {
       await emailjs.send(
-        'YOUR_SERVICE_ID', // Replace with your EmailJS service ID
-        'YOUR_TEMPLATE_ID', // Replace with your EmailJS template ID
+        'service_wv0ogmi', // Replace with your EmailJS service ID
+        'template_c2muxkn', // Replace with your EmailJS template ID
         {
           from_name: formData.name,
           reply_to: formData.email,
           message: formData.message,
         },
-        'YOUR_PUBLIC_KEY' // Replace with your EmailJS public key
+        '5Z_JaR5TUW6fjrAYS' // Replace with your EmailJS public key
       );
 
       setStatus('success');
@@ -62,7 +62,7 @@ export default function Contact() {
             
             <div className="space-y-4">
               <a
-                href="mailto:your.email@example.com"
+                href="mailto:MaazRaeen42@gmail.com"
                 className={`flex items-center gap-4 p-4 rounded-lg shadow-md hover:shadow-lg transition-all ${
                   theme === 'dark' ? 'bg-gray-800 hover:bg-gray-700' : 'bg-white hover:bg-gray-50'
                 }`}
@@ -70,12 +70,12 @@ export default function Contact() {
                 <EnvelopeIcon className="w-6 h-6 text-primary" />
                 <div>
                   <div className={`font-semibold ${theme === 'dark' ? 'text-white' : ''}`}>Email</div>
-                  <div className={theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}>your.email@example.com</div>
+                  <div className={theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}>MaazRaeen42@gmail.com</div>
                 </div>
               </a>
               
               <a
-                href="https://linkedin.com/in/yourusername"
+                href="https://www.linkedin.com/in/maazraeen/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`flex items-center gap-4 p-4 rounded-lg shadow-md hover:shadow-lg transition-all ${
@@ -85,12 +85,12 @@ export default function Contact() {
                 <FaLinkedin className="w-6 h-6 text-primary" />
                 <div>
                   <div className={`font-semibold ${theme === 'dark' ? 'text-white' : ''}`}>LinkedIn</div>
-                  <div className={theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}>linkedin.com/in/yourusername</div>
+                  <div className={theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}>MaazRaeen</div>
                 </div>
               </a>
               
               <a
-                href="https://github.com/yourusername"
+                href="https://github.com/MaazRaeen"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`flex items-center gap-4 p-4 rounded-lg shadow-md hover:shadow-lg transition-all ${
@@ -100,7 +100,7 @@ export default function Contact() {
                 <FaGithub className="w-6 h-6 text-primary" />
                 <div>
                   <div className={`font-semibold ${theme === 'dark' ? 'text-white' : ''}`}>GitHub</div>
-                  <div className={theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}>github.com/yourusername</div>
+                  <div className={theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}>MaazRaeen</div>
                 </div>
               </a>
             </div>
@@ -193,7 +193,7 @@ export default function Contact() {
                     Sending...
                   </span>
                 ) : status === 'success' ? (
-                  'Message Sent!'
+                  'Message Sent Succesfully!'
                 ) : status === 'error' ? (
                   'Error Sending Message'
                 ) : (

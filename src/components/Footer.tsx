@@ -11,7 +11,7 @@ export default function Footer() {
           
           <div className="flex items-center gap-4">
             <a
-              href="https://github.com/yourusername"
+              href="https://github.com/MaazRaeen"
               target="_blank"
               rel="noopener noreferrer"
               className="text-white hover:text-primary transition-colors"
@@ -19,7 +19,7 @@ export default function Footer() {
               <FaGithub className="w-6 h-6" />
             </a>
             <a
-              href="https://linkedin.com/in/yourusername"
+              href="https://linkedin.com/in/MaazRaeen/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-white hover:text-primary transition-colors"
