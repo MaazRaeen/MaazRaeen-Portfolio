@@ -29,7 +29,7 @@ export default function Header() {
               theme === 'dark' ? 'hover:text-primary/90' : 'hover:text-primary/80'
             }`}
           >
-            Maaz
+            Maaz Raeen
           </Link>
         </div>
         <div className="flex items-center gap-4">

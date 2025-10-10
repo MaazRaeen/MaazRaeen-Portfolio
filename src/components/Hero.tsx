@@ -12,7 +12,7 @@ export default function Hero() {
           transition={{ duration: 0.5 }}
           className="max-w-3xl mx-auto text-center"
         >
-          <h1 className="text-4xl sm:text-5xl font-bold mb-6 text-gray-900">
+          <h1 className="text-4xl sm:text-5xl font-bold mb-6 text-yellow-500">
             Hi, I'm Maaz —{' '}
             <span className="text-primary">
               Web Developer & Machine Learning Enthusiast
