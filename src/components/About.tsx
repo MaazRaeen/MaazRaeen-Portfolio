@@ -26,9 +26,12 @@ export default function About() {
               alt="About Maaz"
               className="rounded-lg shadow-xl"
             />
-            <div className={`absolute inset-0 rounded-lg ${
-              theme === 'dark' ? 'bg-white/30' : 'bg-primary/10' // ->> need to change this backgroung section
-            }`}></div>
+            <div
+            className={`absolute inset-0 rounded-lg pointer-events-none ${
+              theme === 'dark' ? 'bg-transparent' : 'bg-white/10'
+            }`}
+          />
+
           </motion.div>
           
           <motion.div
