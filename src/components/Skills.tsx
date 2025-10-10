@@ -29,7 +29,7 @@ export default function Skills() {
     }`}>
       <div className="container">
         <h2 className={`section-title mb-12 ${
-          theme === 'dark' ? 'text-[#f472b6]' : 'text-gray-900'
+          theme === 'dark' ? 'text-[#F4F4F4]' : 'text-gray-900'
         }`}>Skills & Tech Stack</h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           {skills.map((skillGroup, index) => (
@@ -46,7 +46,7 @@ export default function Skills() {
               }`}
             >
               <h3 className={`text-xl font-semibold mb-4 ${
-                theme === 'dark' ? 'text-[#f472b6]' : 'text-primary'
+                theme === 'dark' ? 'text-[#22D3EE]' : 'text-primary'
               }`}>
                 {skillGroup.category}
               </h3>
@@ -58,7 +58,7 @@ export default function Skills() {
                     }`}>
                       <motion.div
                         className={`h-2.5 rounded-full ${
-                          theme === 'dark' ? 'bg-[#f472b6]' : 'bg-primary'
+                          theme === 'dark' ? 'bg-[#64748B]' : 'bg-primary'
                         }`}
                         initial={{ width: 0 }}
                         whileInView={{ width: '85%' }}

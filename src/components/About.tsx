@@ -7,11 +7,11 @@ export default function About() {
 
   return (
     <section id="about" className={`py-20 transition-colors duration-300 ${
-      theme === 'dark' ? 'bg-[#111827] text-white' : 'bg-gray-50 text-gray-900'
+      theme === 'dark' ? 'bg-[#1B1B1B] text-white' : 'bg-gray-50 text-gray-900'//111827
     }`}>
       <div className="container">
         <h2 className={`section-title ${
-          theme === 'dark' ? 'text-[#3b82f6]' : 'text-gray-900'
+          theme === 'dark' ? 'text-[#F8B400]' : 'text-gray-900'
         }`}>About Me</h2>
         <div className="grid md:grid-cols-2 gap-8 items-center">
           <motion.div
