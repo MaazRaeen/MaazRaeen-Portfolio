@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowDownTrayIcon } from '@heroicons/react/24/outline';
 import { useTheme } from '../context/ThemeContext';
-
+import MaazRaeenResume from '../assets/MaazRaeenResume.pdf';
 export default function About() {
   const { theme } = useTheme();
 
@@ -22,12 +22,12 @@ export default function About() {
             className="relative"
           >
             <img
-              src="/about-image.jpg"
+              src={MaazRaeenResume}
               alt="About Maaz"
               className="rounded-lg shadow-xl"
             />
             <div className={`absolute inset-0 rounded-lg ${
-              theme === 'dark' ? 'bg-[#3b82f6]/20' : 'bg-primary/10'
+              theme === 'dark' ? 'bg-white/30' : 'bg-primary/10' // ->> need to change this backgroung section
             }`}></div>
           </motion.div>
           
@@ -55,7 +55,7 @@ export default function About() {
               innovative solutions.
             </p>
             <a
-              href="/path-to-cv.pdf"
+              href={MaazRaeenResume}
               className={`inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold transition-all duration-300 ${
                 theme === 'dark' 
                   ? 'bg-[#3b82f6] text-white hover:bg-[#3b82f6]/90' 
