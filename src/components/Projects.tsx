@@ -14,7 +14,7 @@ const projects = [
     ],
     image: '/projects/marketing-dashboard.jpg',
     github: 'https://github.com/username/marketing-dashboard',
-    demo: 'https://marketing-dashboard-demo.vercel.app'
+    demo: 'https://hobit-dashboard-maazraeens-projects.vercel.app'
   },
   {
     title: 'E-commerce Recommendation System',
