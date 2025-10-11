@@ -13,7 +13,7 @@ const projects = [
       'Export reports in multiple formats'
     ],
     image: '/projects/marketing-dashboard.jpg',
-    github: 'https://github.com/username/marketing-dashboard',
+    github: 'https://github.com/MaazRaeen/Hobit-Dashboard',
     demo: 'https://hobit-dashboard-maazraeens-projects.vercel.app'
   },
   {
