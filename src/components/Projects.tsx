@@ -1,5 +1,6 @@
 import ProjectCard from './ProjectCard';
 import { useTheme } from '../context/ThemeContext';
+import HobitDashboard from '../assets/HobitDashboard.png';
 
 const projects = [
   {
@@ -12,7 +13,7 @@ const projects = [
       'Responsive design for all devices',
       'Export reports in multiple formats'
     ],
-    image: '/projects/marketing-dashboard.jpg',
+    image: HobitDashboard,
     github: 'https://github.com/MaazRaeen/Hobit-Dashboard',
     demo: 'https://hobit-dashboard-maazraeens-projects.vercel.app'
   },
