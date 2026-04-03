@@ -1,6 +1,6 @@
 import { Link } from 'react-scroll';
 import { motion } from 'framer-motion';
-import MaazImg from '../assets/MaazImg.jpg';
+import MaazImg from '../assets/Maaz.jpeg';
 import { HiArrowDown } from 'react-icons/hi';
 
 export default function Hero() {

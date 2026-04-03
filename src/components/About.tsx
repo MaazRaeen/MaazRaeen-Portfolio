@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { HiOutlineLightBulb, HiOutlinePuzzle, HiOutlineRocket } from 'react-icons/hi';
+import { HiOutlineLightBulb, HiOutlinePuzzle, HiOutlineLightningBolt } from 'react-icons/hi';
 
 const features = [
   {
@@ -11,7 +11,7 @@ const features = [
   {
     title: 'Rapid Learner',
     description: 'The tech landscape moves fast, and so do I. I’m always diving into new frameworks and ML architectures.',
-    icon: HiOutlineRocket,
+    icon: HiOutlineLightningBolt,
     color: 'from-emerald-400 to-teal-500'
   },
   {

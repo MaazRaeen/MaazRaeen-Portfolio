@@ -1,10 +1,10 @@
 import { Link } from 'react-scroll';
-import { SiLinkedin, SiGithub, SiTwitter, SiInstagram } from 'react-icons/si';
+import { SiLinkedin, SiGithub, SiX, SiInstagram } from 'react-icons/si';
 
 const socials = [
   { icon: SiLinkedin, link: '#', name: 'LinkedIn' },
   { icon: SiGithub, link: '#', name: 'GitHub' },
-  { icon: SiTwitter, link: '#', name: 'Twitter' },
+  { icon: SiX, link: '#', name: 'X (Twitter)' },
   { icon: SiInstagram, link: '#', name: 'Instagram' }
 ];
 

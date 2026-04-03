@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
 import { motion } from 'framer-motion';
 import { HiOutlineMail, HiOutlinePhone, HiOutlineLocationMarker, HiChevronRight } from 'react-icons/hi';
-import { SiLinkedin, SiGithub, SiTwitter } from 'react-icons/si';
+import { SiLinkedin, SiGithub, SiX } from 'react-icons/si';
 
 const contactInfo = [
   { icon: HiOutlineMail, title: 'Email', value: 'maazraeen@example.com', color: 'bg-blue-500/10 text-blue-500' },
@@ -13,7 +13,7 @@ const contactInfo = [
 const socials = [
   { icon: SiLinkedin, link: '#', name: 'LinkedIn' },
   { icon: SiGithub, link: '#', name: 'GitHub' },
-  { icon: SiTwitter, link: '#', name: 'Twitter' }
+  { icon: SiX, link: '#', name: 'X (Twitter)' }
 ];
 
 export default function Contact() {
