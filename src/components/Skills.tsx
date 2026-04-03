@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, type Variants } from 'framer-motion';
 import { 
   SiReact, SiTypescript, SiTailwindcss, SiNodedotjs, 
   SiPython, SiPytorch, SiTensorflow, SiMongodb, 
@@ -20,7 +20,7 @@ const skills = [
   { name: 'Git', icon: SiGit, color: '#F05032' },
 ];
 
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
@@ -30,7 +30,7 @@ const containerVariants = {
   },
 };
 
-const itemVariants = {
+const itemVariants: Variants = {
   hidden: { y: 20, opacity: 0 },
   visible: {
     y: 0,
