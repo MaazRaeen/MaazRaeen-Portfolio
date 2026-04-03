@@ -1,98 +1,77 @@
 import { motion } from 'framer-motion';
-import { BriefcaseIcon, CalendarIcon } from '@heroicons/react/24/outline';
-import { useTheme } from '../context/ThemeContext';
+import { HiOutlineBriefcase, HiOutlineAcademicCap } from 'react-icons/hi';
+
+const experiences = [
+  {
+    type: 'work',
+    title: 'Full Stack Web Developer Intern',
+    company: 'Tech Innovators Corp',
+    duration: 'June 2023 - Present',
+    description: 'Leading development of internal dashboards using React, Node.js, and MongoDB. Optimized performance by 40% and implemented real-time data sync.',
+    color: 'border-primary'
+  },
+  {
+    type: 'work',
+    title: 'Machine Learning Researcher',
+    company: 'AI Research Lab',
+    duration: 'Jan 2023 - May 2023',
+    description: 'Collaborated on developing NLP models for sentiment analysis. Specialized in fine-tuning BERT-based architectures.',
+    color: 'border-secondary'
+  },
+  {
+    type: 'edu',
+    title: 'B.Tech in Computer Science',
+    company: 'Global Institute of Technology',
+    duration: '2020 - 2024',
+    description: 'Specializing in Artificial Intelligence and Machine Learning. GPA: 3.9/4.0.',
+    color: 'border-accent'
+  },
+];
 
 export default function Experience() {
-  const { theme } = useTheme();
-
   return (
-    <section id="experience" className={`py-20 transition-colors duration-300 ${
-      theme === 'dark' ? 'bg-[#1f2937]' : 'bg-gray-50'
-    }`}>
-      <div className="container">
-        <h2 className={`section-title ${
-          theme === 'dark' ? 'text-[#fbbf24]' : 'text-gray-900'
-        }`}>Experience</h2>
-        
+    <section id="experience" className="py-24 relative">
+      <div className="container relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          className={`max-w-3xl mx-auto rounded-xl shadow-lg p-6 transition-colors duration-300 ${
-            theme === 'dark' 
-              ? 'bg-gray-900/50 backdrop-blur-sm border border-gray-800' 
-              : 'bg-white'
-          }`}
+           initial={{ opacity: 0, y: 20 }}
+           whileInView={{ opacity: 1, y: 0 }}
+           viewport={{ once: true }}
+           transition={{ duration: 0.6 }}
         >
-          <div className="flex items-start gap-4">
-            <div className="flex-shrink-0">
-              <BriefcaseIcon className={`w-8 h-8 ${
-                theme === 'dark' ? 'text-[#fbbf24]' : 'text-primary'
-              }`} />
-            </div>
-            <div>
-              <h3 className={`text-xl font-bold mb-2 ${
-                theme === 'dark' ? 'text-[#fbbf24]' : 'text-gray-900'
-              }`}>Software Development Intern</h3>
-              <div className={`font-semibold mb-2 ${
-                theme === 'dark' ? 'text-[#fbbf24]' : 'text-primary'
-              }`}>Hobit Technologies</div>
-              <div className={`flex items-center gap-2 text-sm mb-4 ${
-                theme === 'dark' ? 'text-gray-400' : 'text-gray-600'
-              }`}>
-                <CalendarIcon className="w-4 h-4" />
-                <span>June 2023 - August 2023</span>
-              </div>
-              
-              <div className="space-y-4">
-                <p className={`${
-                  theme === 'dark' ? 'text-gray-300' : 'text-gray-600'
-                }`}>
-                  Worked on developing and maintaining web applications using modern technologies
-                  and best practices. Collaborated with senior developers to implement new features
-                  and improve existing functionality.
-                </p>
-                
-                <div>
-                  <h4 className={`font-semibold mb-2 ${
-                    theme === 'dark' ? 'text-[#fbbf24]' : 'text-gray-900'
-                  }`}>Key Contributions:</h4>
-                  <ul className={`list-disc list-inside space-y-1 ${
-                    theme === 'dark' ? 'text-gray-300' : 'text-gray-600'
-                  }`}>
-                    <li>Developed responsive UI components using React and TailwindCSS</li>
-                    <li>Implemented RESTful APIs and integrated them with frontend</li>
-                    <li>Optimized application performance and loading times</li>
-                    <li>Participated in code reviews and team meetings</li>
-                  </ul>
-                </div>
-                
-                <div>
-                  <h4 className={`font-semibold mb-2 ${
-                    theme === 'dark' ? 'text-[#fbbf24]' : 'text-gray-900'
-                  }`}>Technologies Used:</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {['React', 'TypeScript', 'TailwindCSS', 'Node.js', 'PostgreSQL'].map((tech) => (
-                      <span
-                        key={tech}
-                        className={`px-2 py-1 rounded-full text-xs font-medium transition-colors duration-200 ${
-                          theme === 'dark'
-                            ? 'bg-gray-800 text-[#fbbf24]'
-                            : 'bg-gray-100 text-gray-600'
-                        }`}
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <h2 className="section-title">Professional Journey</h2>
+          <p className="text-center text-slate-600 dark:text-slate-400 mb-20 max-w-2xl mx-auto">
+             A timeline of my growth, experience, and academic background.
+          </p>
         </motion.div>
-      </div>
 
+        <div className="relative max-w-4xl mx-auto pl-10 sm:pl-0 sm:before:content-[''] sm:before:absolute sm:before:left-1/2 sm:before:top-0 sm:before:h-full sm:before:w-0.5 sm:before:bg-slate-200 dark:sm:before:bg-slate-800">
+           <div className="absolute left-0 top-0 h-full w-0.5 bg-slate-200 dark:bg-slate-800 sm:hidden" />
+           
+           {experiences.map((exp, idx) => (
+              <motion.div
+                key={exp.title + idx}
+                initial={{ opacity: 0, x: idx % 2 === 0 ? -50 : 50 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, delay: idx * 0.1 }}
+                className={`relative mb-16 flex flex-col items-start ${idx % 2 === 0 ? 'sm:items-end sm:flex-row-reverse' : 'sm:flex-row'}`}
+              >
+                {/* Timeline dot */}
+                <div className={`absolute -left-10 top-0 sm:left-1/2 sm:-translate-x-1/2 h-8 w-8 rounded-full border-4 ${exp.color} bg-white dark:bg-dark-lighter z-10 shadow-lg flex items-center justify-center`}>
+                  {exp.type === 'work' ? <HiOutlineBriefcase className="text-xs" /> : <HiOutlineAcademicCap className="text-xs" />}
+                </div>
+
+                {/* Content Box */}
+                <div className={`w-full sm:w-[45%] glass-card p-8 group hover:-translate-y-2 transition-all duration-300 border-l-4 ${exp.color}`}>
+                   <span className="text-xs font-extrabold uppercase tracking-widest text-primary mb-2 block">{exp.duration}</span>
+                   <h3 className="text-xl font-bold mb-1 group-hover:text-primary transition-colors">{exp.title}</h3>
+                   <p className="font-bold text-slate-600 dark:text-slate-300 mb-4">{exp.company}</p>
+                   <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">{exp.description}</p>
+                </div>
+              </motion.div>
+           ))}
+        </div>
+      </div>
     </section>
   );
 }

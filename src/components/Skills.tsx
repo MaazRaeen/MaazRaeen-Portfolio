@@ -1,82 +1,92 @@
 import { motion } from 'framer-motion';
-import { useTheme } from '../context/ThemeContext';
+import { 
+  SiReact, SiTypescript, SiTailwindcss, SiNodedotjs, 
+  SiPython, SiPytorch, SiTensorflow, SiMongodb, 
+  SiDocker, SiGit, SiNextdotjs, SiExpress
+} from 'react-icons/si';
 
 const skills = [
-  {
-    category: 'Programming Languages',
-    items: ['Python', 'Java', 'C', 'JavaScript'],
-  },
-  {
-    category: 'Web Development',
-    items: ['React', 'TailwindCSS', 'Vite', 'HTML/CSS'],
-  },
-  {
-    category: 'Machine Learning / Data',
-    items: ['scikit-learn', 'pandas', 'numpy', 'MLOps'],
-  },
-  {
-    category: 'Tools',
-    items: ['Git', 'VS Code', 'Jupyter Notebook'],
-  },
+  { name: 'React', icon: SiReact, color: '#61DAFB' },
+  { name: 'TypeScript', icon: SiTypescript, color: '#3178C6' },
+  { name: 'Tailwind CSS', icon: SiTailwindcss, color: '#06B6D4' },
+  { name: 'Next.js', icon: SiNextdotjs, color: '#000000' },
+  { name: 'Node.js', icon: SiNodedotjs, color: '#339933' },
+  { name: 'Express', icon: SiExpress, color: '#000000' },
+  { name: 'Python', icon: SiPython, color: '#3776AB' },
+  { name: 'PyTorch', icon: SiPytorch, color: '#EE4C2C' },
+  { name: 'TensorFlow', icon: SiTensorflow, color: '#FF6F00' },
+  { name: 'MongoDB', icon: SiMongodb, color: '#47A248' },
+  { name: 'Docker', icon: SiDocker, color: '#2496ED' },
+  { name: 'Git', icon: SiGit, color: '#F05032' },
 ];
 
-export default function Skills() {
-  const { theme } = useTheme();
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
+};
 
+const itemVariants = {
+  hidden: { y: 20, opacity: 0 },
+  visible: {
+    y: 0,
+    opacity: 1,
+    transition: {
+      type: 'spring',
+      stiffness: 100,
+    },
+  },
+};
+
+export default function Skills() {
   return (
-    <section id="skills" className={`py-20 transition-colors duration-300 ${
-      theme === 'dark' ? 'bg-[#27272a]' : 'bg-gray-50'
-    }`}>
-      <div className="container">
-        <h2 className={`section-title mb-12 ${
-          theme === 'dark' ? 'text-[#F4F4F4]' : 'text-gray-900'
-        }`}>Skills & Tech Stack</h2>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {skills.map((skillGroup, index) => (
+    <section id="skills" className="py-24 relative overflow-hidden">
+      <div className="container relative z-10">
+        <motion.div
+           initial={{ opacity: 0, y: 20 }}
+           whileInView={{ opacity: 1, y: 0 }}
+           viewport={{ once: true }}
+           transition={{ duration: 0.6 }}
+        >
+          <h2 className="section-title">Technical Arsenal</h2>
+          <p className="text-center text-slate-600 dark:text-slate-400 mb-16 max-w-2xl mx-auto">
+             A look at the languages and technologies I use to bring ideas to life.
+          </p>
+        </motion.div>
+
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6"
+        >
+          {skills.map((skill) => (
             <motion.div
-              key={skillGroup.category}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className={`p-6 rounded-lg shadow-lg backdrop-blur-sm transition-colors duration-300 ${
-                theme === 'dark' 
-                  ? 'bg-gray-900/50 border border-gray-800' 
-                  : 'bg-white'
-              }`}
+              key={skill.name}
+              variants={itemVariants}
+              whileHover={{ scale: 1.05, y: -5 }}
+              className="glass-card p-6 flex flex-col items-center justify-center gap-4 group transition-shadow hover:shadow-2xl hover:shadow-primary/10"
             >
-              <h3 className={`text-xl font-semibold mb-4 ${
-                theme === 'dark' ? 'text-[#22D3EE]' : 'text-primary'
-              }`}>
-                {skillGroup.category}
-              </h3>
-              <ul className="space-y-3">
-                {skillGroup.items.map((skill) => (
-                  <li key={skill} className="flex items-center gap-2">
-                    <div className={`w-full rounded-full h-2.5 ${
-                      theme === 'dark' ? 'bg-gray-800' : 'bg-gray-200'
-                    }`}>
-                      <motion.div
-                        className={`h-2.5 rounded-full ${
-                          theme === 'dark' ? 'bg-[#64748B]' : 'bg-primary'
-                        }`}
-                        initial={{ width: 0 }}
-                        whileInView={{ width: '85%' }}
-                        transition={{ duration: 0.8, delay: 0.3 }}
-                        viewport={{ once: true }}
-                      />
-                    </div>
-                    <span className={`text-sm font-medium min-w-[100px] ${
-                      theme === 'dark' ? 'text-gray-300' : 'text-gray-600'
-                    }`}>
-                      {skill}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+              <div 
+                className="text-4xl transition-transform duration-300 group-hover:scale-110"
+                style={{ color: skill.color }}
+              >
+                <skill.icon />
+              </div>
+              <span className="font-bold text-sm text-slate-700 dark:text-slate-300 tracking-tight">
+                {skill.name}
+              </span>
+              
+              {/* Subtle hover indicator */}
+              <div className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-primary to-secondary scale-x-0 group-hover:scale-x-100 transition-transform duration-500 rounded-b-2xl" />
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

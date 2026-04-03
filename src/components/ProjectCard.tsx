@@ -1,116 +1,84 @@
 import { motion } from 'framer-motion';
-import { useTheme } from '../context/ThemeContext';
+import { HiOutlineExternalLink, HiOutlineCode } from 'react-icons/hi';
 
 interface ProjectCardProps {
   title: string;
   description: string;
-  techStack: string[];
-  features: string[];
   image: string;
-  github: string;
-  demo: string;
+  tags: string[];
+  githubUrl: string;
+  liveUrl?: string;
+  index: number;
 }
 
 export default function ProjectCard({
   title,
   description,
-  techStack,
-  features,
   image,
-  github,
-  demo,
+  tags,
+  githubUrl,
+  liveUrl,
+  index,
 }: ProjectCardProps) {
-  const { theme } = useTheme();
-
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
       viewport={{ once: true }}
-      className={`rounded-xl shadow-lg overflow-hidden backdrop-blur-sm transition-colors duration-300 ${
-        theme === 'dark' 
-          ? 'bg-gray-900/50 border border-gray-800' 
-          : 'bg-white'
-      }`}
+      transition={{ duration: 0.6, delay: index * 0.1 }}
+      whileHover={{ y: -10 }}
+      className="glass-card overflow-hidden group h-full flex flex-col"
     >
-      <div className="relative group">
+      {/* Project Image */}
+      <div className="relative aspect-video overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 flex items-center justify-center gap-4">
+           {liveUrl && (
+            <a
+              href={liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-3 bg-white text-dark rounded-full hover:bg-primary hover:text-white transition-all transform hover:scale-110"
+              title="Live Demo"
+            >
+              <HiOutlineExternalLink className="text-xl" />
+            </a>
+          )}
+          <a
+            href={githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-3 bg-white text-dark rounded-full hover:bg-primary hover:text-white transition-all transform hover:scale-110"
+            title="Source Code"
+          >
+            <HiOutlineCode className="text-xl" />
+          </a>
+        </div>
         <img
           src={image}
           alt={title}
-          className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105"
+          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
         />
-        <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${
-          theme === 'dark' ? 'bg-[#10b981]/20' : 'bg-primary/20'
-        }`}></div>
       </div>
-      
-      <div className="p-6">
-        <h3 className={`text-xl font-bold mb-2 ${
-          theme === 'dark' ? 'text-[#10b981]' : 'text-gray-900'
-        }`}>{title}</h3>
-        <p className={`mb-4 ${
-          theme === 'dark' ? 'text-gray-300' : 'text-gray-600'
-        }`}>{description}</p>
-        
-        <div className="mb-4">
-          <h4 className={`text-sm font-semibold mb-2 ${
-            theme === 'dark' ? 'text-[#10b981]' : 'text-gray-900'
-          }`}>Tech Stack:</h4>
-          <div className="flex flex-wrap gap-2">
-            {techStack.map((tech) => (
-              <span
-                key={tech}
-                className={`px-2 py-1 rounded-full text-xs font-medium transition-colors duration-200 ${
-                  theme === 'dark'
-                    ? 'bg-gray-800 text-[#10b981]'
-                    : 'bg-gray-100 text-gray-600'
-                }`}
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div>
-        
-        <div className="mb-4">
-          <h4 className={`text-sm font-semibold mb-2 ${
-            theme === 'dark' ? 'text-[#10b981]' : 'text-gray-900'
-          }`}>Key Features:</h4>
-          <ul className={`list-disc list-inside text-sm space-y-1 ${
-            theme === 'dark' ? 'text-gray-300' : 'text-gray-600'
-          }`}>
-            {features.map((feature) => (
-              <li key={feature}>{feature}</li>
-            ))}
-          </ul>
-        </div>
-        
-        <div className="flex gap-4 mt-6">
-          <a
-            href={github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`flex-1 text-center px-4 py-2 rounded-lg border transition-all duration-300 ${
-              theme === 'dark'
-                ? 'border-[#10b981] text-[#10b981] hover:bg-[#10b981] hover:text-white'
-                : 'border-primary text-primary hover:bg-primary hover:text-white'
-            }`}
-          >
-            GitHub
-          </a>
-          <a
-            href={demo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`flex-1 text-center px-4 py-2 rounded-lg transition-all duration-300 ${
-              theme === 'dark'
-                ? 'bg-[#10b981] text-white hover:bg-[#10b981]/90'
-                : 'bg-primary text-white hover:bg-primary/90'
-            }`}
-          >
-            Live Demo
-          </a>
+
+      {/* Content */}
+      <div className="p-6 flex-1 flex flex-col">
+        <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors">
+          {title}
+        </h3>
+        <p className="text-slate-600 dark:text-slate-400 mb-6 line-clamp-3 text-sm leading-relaxed">
+          {description}
+        </p>
+
+        {/* Tags */}
+        <div className="mt-auto flex flex-wrap gap-2">
+          {tags.map((tag) => (
+            <span
+              key={tag}
+              className="px-3 py-1 text-xs font-semibold rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-primary/50 transition-colors"
+            >
+              {tag}
+            </span>
+          ))}
         </div>
       </div>
     </motion.div>

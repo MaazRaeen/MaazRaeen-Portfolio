@@ -1,203 +1,186 @@
-import { useState } from 'react';
-import type { FormEvent } from 'react';
-import { motion } from 'framer-motion';
-import { EnvelopeIcon } from '@heroicons/react/24/outline';
-import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import React, { useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
-import { useTheme } from '../context/ThemeContext';
+import { motion } from 'framer-motion';
+import { HiOutlineMail, HiOutlinePhone, HiOutlineLocationMarker, HiChevronRight } from 'react-icons/hi';
+import { SiLinkedin, SiGithub, SiTwitter } from 'react-icons/si';
+
+const contactInfo = [
+  { icon: HiOutlineMail, title: 'Email', value: 'maazraeen@example.com', color: 'bg-blue-500/10 text-blue-500' },
+  { icon: HiOutlinePhone, title: 'Phone', value: '+91 1234567890', color: 'bg-emerald-500/10 text-emerald-500' },
+  { icon: HiOutlineLocationMarker, title: 'Location', value: 'New Delhi, India', color: 'bg-amber-500/10 text-amber-500' }
+];
+
+const socials = [
+  { icon: SiLinkedin, link: '#', name: 'LinkedIn' },
+  { icon: SiGithub, link: '#', name: 'GitHub' },
+  { icon: SiTwitter, link: '#', name: 'Twitter' }
+];
 
 export default function Contact() {
-  const { theme } = useTheme();
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: '',
-  });
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const form = useRef<HTMLFormElement>(null);
+  const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
 
-  const handleSubmit = async (e: FormEvent) => {
+  const sendEmail = (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus('loading');
+    setLoading(true);
 
-    try {
-      await emailjs.send(
-        'service_wv0ogmi', // Replace with your EmailJS service ID
-        'template_c2muxkn', // Replace with your EmailJS template ID
-        {
-          from_name: formData.name,
-          reply_to: formData.email,
-          message: formData.message,
+    emailjs
+      .sendForm(
+        'YOUR_SERVICE_ID',
+        'YOUR_TEMPLATE_ID',
+        form.current!,
+        'YOUR_PUBLIC_KEY'
+      )
+      .then(
+        () => {
+          setSuccess(true);
+          setLoading(false);
+          form.current?.reset();
+          setTimeout(() => setSuccess(false), 5000);
         },
-        '5Z_JaR5TUW6fjrAYS' // Replace with your EmailJS public key
+        (error) => {
+          console.log(error.text);
+          setLoading(false);
+        }
       );
-
-      setStatus('success');
-      setFormData({ name: '', email: '', message: '' });
-      setTimeout(() => setStatus('idle'), 3000);
-    } catch (error) {
-      console.error('Error sending email:', error);
-      setStatus('error');
-      setTimeout(() => setStatus('idle'), 3000);
-    }
   };
 
   return (
-    <section id="contact" className={`py-20 ${theme === 'dark' ? 'bg-gray-900' : 'bg-gray-50'} transition-colors duration-200`}>
-      <div className="container">
-        <h2 className={`section-title ${theme === 'dark' ? 'text-white' : ''}`}>Get In Touch</h2>
-        
-        <div className="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+    <section id="contact" className="py-24 relative overflow-hidden">
+       {/* Background Decoration */}
+      <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl -z-10 translate-x-1/2 -translate-y-1/2" />
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-secondary/10 rounded-full blur-3xl -z-10 -translate-x-1/2 translate-y-1/2" />
+
+      <div className="container relative z-10">
+        <motion.div
+           initial={{ opacity: 0, y: 20 }}
+           whileInView={{ opacity: 1, y: 0 }}
+           viewport={{ once: true }}
+           transition={{ duration: 0.6 }}
+        >
+          <h2 className="section-title">Get In Touch</h2>
+          <p className="text-center text-slate-600 dark:text-slate-400 mb-20 max-w-2xl mx-auto">
+            Ready to start a project together? Let's connect and build something amazing.
+          </p>
+        </motion.div>
+
+        <div className="grid lg:grid-cols-5 gap-12 max-w-6xl mx-auto">
           {/* Contact Info */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
-          >
-            <h3 className={`text-2xl font-bold mb-6 ${theme === 'dark' ? 'text-white' : ''}`}>Let's Connect!</h3>
-            <p className={`mb-8 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
-              I'm always open to discussing new projects, opportunities, or partnerships.
-              Feel free to reach out through any of these channels:
-            </p>
-            
-            <div className="space-y-4">
-              <a
-                href="mailto:MaazRaeen42@gmail.com"
-                className={`flex items-center gap-4 p-4 rounded-lg shadow-md hover:shadow-lg transition-all ${
-                  theme === 'dark' ? 'bg-gray-800 hover:bg-gray-700' : 'bg-white hover:bg-gray-50'
-                }`}
-              >
-                <EnvelopeIcon className="w-6 h-6 text-primary" />
-                <div>
-                  <div className={`font-semibold ${theme === 'dark' ? 'text-white' : ''}`}>Email</div>
-                  <div className={theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}>MaazRaeen42@gmail.com</div>
-                </div>
-              </a>
-              
-              <a
-                href="https://www.linkedin.com/in/maazraeen/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`flex items-center gap-4 p-4 rounded-lg shadow-md hover:shadow-lg transition-all ${
-                  theme === 'dark' ? 'bg-gray-800 hover:bg-gray-700' : 'bg-white hover:bg-gray-50'
-                }`}
-              >
-                <FaLinkedin className="w-6 h-6 text-primary" />
-                <div>
-                  <div className={`font-semibold ${theme === 'dark' ? 'text-white' : ''}`}>LinkedIn</div>
-                  <div className={theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}>MaazRaeen</div>
-                </div>
-              </a>
-              
-              <a
-                href="https://github.com/MaazRaeen"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`flex items-center gap-4 p-4 rounded-lg shadow-md hover:shadow-lg transition-all ${
-                  theme === 'dark' ? 'bg-gray-800 hover:bg-gray-700' : 'bg-white hover:bg-gray-50'
-                }`}
-              >
-                <FaGithub className="w-6 h-6 text-primary" />
-                <div>
-                  <div className={`font-semibold ${theme === 'dark' ? 'text-white' : ''}`}>GitHub</div>
-                  <div className={theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}>MaazRaeen</div>
-                </div>
-              </a>
+          <div className="lg:col-span-2 flex flex-col gap-8">
+             {contactInfo.map((info, idx) => (
+                <motion.div
+                  key={info.title}
+                  initial={{ opacity: 0, x: -30 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: idx * 0.1 }}
+                  className="glass-card p-6 flex items-center gap-6 group hover:-translate-y-1 transition-all duration-300"
+                >
+                  <div className={`w-14 h-14 rounded-2xl ${info.color} flex items-center justify-center text-2xl shadow-sm group-hover:scale-110 transition-transform`}>
+                    <info.icon />
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-extrabold uppercase tracking-widest text-slate-400 mb-1">{info.title}</h4>
+                    <p className="text-lg font-bold text-slate-700 dark:text-slate-200">{info.value}</p>
+                  </div>
+                </motion.div>
+             ))}
+
+            <div className="mt-8">
+               <h4 className="text-sm font-extrabold uppercase tracking-widest text-slate-400 mb-4 px-2">Follow Me</h4>
+               <div className="flex gap-4">
+                  {socials.map((social, idx) => (
+                    <motion.a
+                      key={social.name}
+                      href={social.link}
+                      initial={{ opacity: 0, scale: 0.5 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: idx * 0.1 }}
+                      className="w-12 h-12 glass-card flex items-center justify-center text-xl hover:bg-primary hover:text-white transition-all transform hover:scale-110"
+                      title={social.name}
+                    >
+                      <social.icon />
+                    </motion.a>
+                  ))}
+               </div>
             </div>
-          </motion.div>
-          
+          </div>
+
           {/* Contact Form */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="lg:col-span-3 glass-card p-10"
           >
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <label htmlFor="name" className={`block text-sm font-medium mb-1 ${
-                  theme === 'dark' ? 'text-gray-200' : 'text-gray-700'
-                }`}>
-                  Name
-                </label>
+            <form ref={form} onSubmit={sendEmail} className="flex flex-col gap-6">
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="flex flex-col gap-2">
+                  <label className="text-sm font-bold text-slate-500 px-1">Full Name</label>
+                  <input
+                    type="text"
+                    name="user_name"
+                    required
+                    placeholder="John Doe"
+                    className="glass-card bg-slate-50/50 dark:bg-dark/50 border-slate-200 dark:border-slate-800 p-4 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
+                  />
+                </div>
+                <div className="flex flex-col gap-2">
+                  <label className="text-sm font-bold text-slate-500 px-1">Email Address</label>
+                  <input
+                    type="email"
+                    name="user_email"
+                    required
+                    placeholder="john@example.com"
+                    className="glass-card bg-slate-50/50 dark:bg-dark/50 border-slate-200 dark:border-slate-800 p-4 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
+                  />
+                </div>
+              </div>
+              
+              <div className="flex flex-col gap-2">
+                <label className="text-sm font-bold text-slate-500 px-1">Subject</label>
                 <input
                   type="text"
-                  id="name"
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent ${
-                    theme === 'dark' 
-                      ? 'bg-gray-800 border-gray-600 text-white' 
-                      : 'bg-white border-gray-300 text-gray-900'
-                  }`}
+                  name="subject"
                   required
-                  disabled={status === 'loading'}
+                  placeholder="Project Inquiry"
+                  className="glass-card bg-slate-50/50 dark:bg-dark/50 border-slate-200 dark:border-slate-800 p-4 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
                 />
               </div>
-              
-              <div>
-                <label htmlFor="email" className={`block text-sm font-medium mb-1 ${
-                  theme === 'dark' ? 'text-gray-200' : 'text-gray-700'
-                }`}>
-                  Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent ${
-                    theme === 'dark' 
-                      ? 'bg-gray-800 border-gray-600 text-white' 
-                      : 'bg-white border-gray-300 text-gray-900'
-                  }`}
-                  required
-                  disabled={status === 'loading'}
-                />
-              </div>
-              
-              <div>
-                <label htmlFor="message" className={`block text-sm font-medium mb-1 ${
-                  theme === 'dark' ? 'text-gray-200' : 'text-gray-700'
-                }`}>
-                  Message
-                </label>
+
+              <div className="flex flex-col gap-2">
+                <label className="text-sm font-bold text-slate-500 px-1">Message</label>
                 <textarea
-                  id="message"
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  rows={4}
-                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent ${
-                    theme === 'dark' 
-                      ? 'bg-gray-800 border-gray-600 text-white' 
-                      : 'bg-white border-gray-300 text-gray-900'
-                  }`}
+                  name="message"
                   required
-                  disabled={status === 'loading'}
-                />
+                  rows={5}
+                  placeholder="Tell me about your project..."
+                  className="glass-card bg-slate-50/50 dark:bg-dark/50 border-slate-200 dark:border-slate-800 p-4 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all resize-none"
+                ></textarea>
               </div>
-              
+
               <button
                 type="submit"
-                disabled={status === 'loading'}
-                className={`btn-primary w-full flex items-center justify-center ${
-                  status === 'loading' ? 'opacity-70 cursor-not-allowed' : ''
-                }`}
+                disabled={loading}
+                className="btn-primary group relative overflow-hidden"
               >
-                {status === 'loading' ? (
-                  <span className="inline-flex items-center">
-                    <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
-                    </svg>
-                    Sending...
-                  </span>
-                ) : status === 'success' ? (
-                  'Message Sent Succesfully!'
-                ) : status === 'error' ? (
-                  'Error Sending Message'
-                ) : (
-                  'Send Message'
+                <span className="relative z-10 flex items-center justify-center gap-2">
+                  {loading ? 'Sending...' : 'Send Message'}
+                  {!loading && <HiChevronRight className="group-hover:translate-x-1 transition-transform" />}
+                </span>
+                
+                {/* Successful Alert */}
+                {success && (
+                   <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="absolute inset-0 bg-emerald-500 flex items-center justify-center text-white"
+                   >
+                      Message Sent!
+                   </motion.div>
                 )}
               </button>
             </form>

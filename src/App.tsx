@@ -11,9 +11,10 @@ import { ThemeProvider } from './context/ThemeContext'
 export default function App() {
   return (
     <ThemeProvider>
-      <div className="min-h-screen transition-colors duration-200 dark:bg-gray-900">
+      <div className="min-h-screen transition-colors duration-300 dark:bg-dark relative">
+        <div className="mesh-gradient" aria-hidden="true" />
         <Header />
-        <main>
+        <main className="relative z-10">
           <Hero />
           <About />
           <Skills />
