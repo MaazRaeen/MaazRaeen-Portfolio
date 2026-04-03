@@ -9,6 +9,12 @@
     scroll-behavior: smooth;
   }
 
+  :root {
+    --primary-rgb: 99, 102, 241;
+    --secondary-rgb: 16, 185, 129;
+    --accent-rgb: 245, 158, 11;
+  }
+
   body {
     @apply bg-slate-50 text-slate-900 transition-colors duration-300 dark:bg-dark dark:text-slate-100;
     overflow-x: hidden;
@@ -38,6 +44,8 @@
 
   .glass-card {
     @apply bg-white/70 backdrop-blur-xl border border-white/20 shadow-xl rounded-2xl dark:bg-dark-lighter/70 dark:border-white/5;
+    transform-style: preserve-3d;
+    perspective: 1000px;
   }
 
   .glass-nav {

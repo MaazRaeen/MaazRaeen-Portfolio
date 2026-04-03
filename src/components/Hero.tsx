@@ -1,7 +1,15 @@
 import { Link } from 'react-scroll';
 import { motion } from 'framer-motion';
 import MaazImg from '../assets/Maaz.jpeg';
-import { HiArrowDown } from 'react-icons/hi';
+import { HiArrowDown, HiOutlineDocumentDownload } from 'react-icons/hi';
+import { SiPython, SiReact, SiJavascript, SiTensorflow } from 'react-icons/si';
+
+const techIcons = [
+  { icon: SiPython, color: 'text-[#3776AB]', delay: 0 },
+  { icon: SiReact, color: 'text-[#61DAFB]', delay: 1 },
+  { icon: SiJavascript, color: 'text-[#F7DF1E]', delay: 2 },
+  { icon: SiTensorflow, color: 'text-[#FF6F00]', delay: 3 },
+];
 
 export default function Hero() {
   return (
@@ -25,7 +33,7 @@ export default function Hero() {
               transition={{ delay: 0.2 }}
               className="px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-bold tracking-wider uppercase mb-6 inline-block"
             >
-              Available for work
+              Open for Work
             </motion.span>
             
             <h1 className="text-5xl sm:text-7xl font-extrabold mb-6 leading-tight">
@@ -33,12 +41,12 @@ export default function Hero() {
             </h1>
             
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-600 dark:text-slate-400 mb-8">
-              Web Developer & <br className="sm:hidden" />
-              <span className="text-slate-900 dark:text-white">Machine Learning Enthusiast</span>
+              B.Tech CSE Student <br className="sm:hidden" />
+              <span className="text-slate-900 dark:text-white">& AI/ML Enthusiast</span>
             </h2>
             
             <p className="text-lg text-slate-600 dark:text-slate-400 mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              I specialize in building exceptional digital experiences that combine robust backend logic with intuitive, high-performance frontends.
+              Passionate developer specializing in building intelligent web experiences and scalable systems using modern technology stacks.
             </p>
             
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-5">
@@ -51,15 +59,14 @@ export default function Hero() {
               >
                 Explore My Work
               </Link>
-              <Link
-                to="contact"
-                spy={true}
-                smooth={true}
-                offset={-80}
-                className="btn-outline cursor-pointer"
+              <a
+                href="/src/assets/MaazRaeenResume.pdf"
+                download
+                className="btn-outline flex items-center gap-2 group"
               >
-                Let's Talk
-              </Link>
+                Download CV
+                <HiOutlineDocumentDownload className="text-xl group-hover:translate-y-0.5 transition-transform" />
+              </a>
             </div>
           </motion.div>
 
@@ -71,36 +78,46 @@ export default function Hero() {
             className="flex-1 relative"
           >
              <div className="relative w-64 h-64 sm:w-80 sm:h-80 mx-auto">
-                {/* Background decoration */}
-                <div className="absolute inset-0 bg-gradient-to-br from-primary to-secondary rounded-3xl rotate-6 blur-sm opacity-20 animate-pulse" />
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-secondary/30 rounded-3xl rotate-12 blur-2xl animate-pulse" />
                 
                 <motion.div 
                   animate={{ y: [0, -15, 0] }}
-                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                  className="relative w-full h-full rounded-3xl overflow-hidden border-4 border-white dark:border-slate-800 shadow-2xl z-10"
+                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                  className="relative w-full h-full rounded-3xl overflow-hidden border-4 border-white/50 dark:border-slate-800/50 backdrop-blur-sm shadow-2xl z-10 group"
                 >
                   <img
                     src={MaazImg}
                     alt="Maaz"
-                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
+                  {/* Decorative Overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 </motion.div>
 
                 {/* Floating Tech Chips */}
-                <motion.div
-                  animate={{ y: [0, 10, 0] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                  className="absolute -top-6 -right-6 glass-card p-4 shadow-xl z-20 hidden sm:block"
-                >
-                  <span className="text-2xl">🚀</span>
-                </motion.div>
-                <motion.div
-                  animate={{ y: [0, -10, 0] }}
-                  transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-                  className="absolute -bottom-6 -left-6 glass-card p-4 shadow-xl z-20 hidden sm:block"
-                >
-                  <span className="text-2xl">💻</span>
-                </motion.div>
+                {techIcons.map((tech, idx) => (
+                  <motion.div
+                    key={idx}
+                    animate={{ 
+                      y: [0, idx % 2 === 0 ? 12 : -12, 0],
+                      x: [0, idx % 3 === 0 ? 8 : -8, 0]
+                    }}
+                    transition={{ 
+                      duration: 4 + idx, 
+                      repeat: Infinity, 
+                      ease: "easeInOut",
+                      delay: tech.delay 
+                    }}
+                    className={`absolute z-20 glass-card p-3 shadow-xl hidden sm:block ${
+                      idx === 0 ? '-top-4 -right-4' : 
+                      idx === 1 ? '-bottom-4 -left-4' :
+                      idx === 2 ? 'top-1/4 -left-12' :
+                      'bottom-1/4 -right-12'
+                    }`}
+                  >
+                    <tech.icon className={`text-2xl ${tech.color}`} />
+                  </motion.div>
+                ))}
              </div>
           </motion.div>
         </div>
@@ -112,12 +129,12 @@ export default function Hero() {
           transition={{ delay: 1.5, duration: 1 }}
           className="absolute bottom-10 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-2 text-slate-400"
         >
-          <span className="text-xs font-bold uppercase tracking-widest">Scroll</span>
+          <span className="text-[10px] font-bold uppercase tracking-[0.3em] opacity-60">Scroll</span>
           <motion.div
             animate={{ y: [0, 8, 0] }}
             transition={{ duration: 2, repeat: Infinity }}
           >
-            <HiArrowDown className="text-xl" />
+            <HiArrowDown className="text-lg opacity-60" />
           </motion.div>
         </motion.div>
       </div>

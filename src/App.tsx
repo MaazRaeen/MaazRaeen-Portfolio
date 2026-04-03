@@ -5,6 +5,7 @@ import Skills from './components/Skills'
 import Projects from './components/Projects'
 import Experience from './components/Experience'
 import Contact from './components/Contact'
+import Certificates from './components/Certificates'
 import Footer from './components/Footer'
 import { ThemeProvider } from './context/ThemeContext'
 
@@ -20,6 +21,7 @@ export default function App() {
           <Skills />
           <Projects />
           <Experience />
+          <Certificates />
           <Contact />
         </main>
         <Footer />

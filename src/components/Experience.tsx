@@ -4,26 +4,26 @@ import { HiOutlineBriefcase, HiOutlineAcademicCap } from 'react-icons/hi';
 const experiences = [
   {
     type: 'work',
-    title: 'Full Stack Web Developer Intern',
-    company: 'Tech Innovators Corp',
-    duration: 'June 2023 - Present',
-    description: 'Leading development of internal dashboards using React, Node.js, and MongoDB. Optimized performance by 40% and implemented real-time data sync.',
+    title: 'Front End Developer Intern',
+    company: 'HOBIT',
+    duration: 'May 2025 – July 2025',
+    description: 'Built a responsive Marketing Analytics Dashboard with interactive charts and real-time analytics features using React and Chart.js.',
     color: 'border-primary'
   },
   {
     type: 'work',
-    title: 'Machine Learning Researcher',
-    company: 'AI Research Lab',
-    duration: 'Jan 2023 - May 2023',
-    description: 'Collaborated on developing NLP models for sentiment analysis. Specialized in fine-tuning BERT-based architectures.',
+    title: 'Team Leader (Hackathon)',
+    company: 'SRM University',
+    duration: 'March 2025',
+    description: 'Led the development of an F1 Dashboard with integrated AI-powered race predictions under a strict 36-hour deadline. Collaborated with mentors to improve UI/UX.',
     color: 'border-secondary'
   },
   {
     type: 'edu',
-    title: 'B.Tech in Computer Science',
-    company: 'Global Institute of Technology',
-    duration: '2020 - 2024',
-    description: 'Specializing in Artificial Intelligence and Machine Learning. GPA: 3.9/4.0.',
+    title: 'B.Tech in Computer Science Engineering',
+    company: 'Sharda University',
+    duration: '2023 – 2027',
+    description: 'Focusing on AI, Machine Learning, and Web Development. Active participant in technical hackathons and core coding projects.',
     color: 'border-accent'
   },
 ];

@@ -2,18 +2,20 @@ import React, { useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
 import { motion } from 'framer-motion';
 import { HiOutlineMail, HiOutlinePhone, HiOutlineLocationMarker, HiChevronRight } from 'react-icons/hi';
-import { SiLinkedin, SiGithub, SiX } from 'react-icons/si';
+import { SiLinkedin, SiGithub, SiX, SiLeetcode, SiInstagram } from 'react-icons/si';
 
 const contactInfo = [
-  { icon: HiOutlineMail, title: 'Email', value: 'maazraeen@example.com', color: 'bg-blue-500/10 text-blue-500' },
-  { icon: HiOutlinePhone, title: 'Phone', value: '+91 1234567890', color: 'bg-emerald-500/10 text-emerald-500' },
-  { icon: HiOutlineLocationMarker, title: 'Location', value: 'New Delhi, India', color: 'bg-amber-500/10 text-amber-500' }
+  { icon: HiOutlineMail, title: 'Email', value: 'MaazRaeen42@gmail.com', color: 'bg-blue-500/10 text-blue-500' },
+  { icon: HiOutlinePhone, title: 'Phone', value: '+91 9027729646', color: 'bg-emerald-500/10 text-emerald-500' },
+  { icon: HiOutlineLocationMarker, title: 'Location', value: 'Greater Noida, Uttar Pradesh, India', color: 'bg-amber-500/10 text-amber-500' }
 ];
 
 const socials = [
-  { icon: SiLinkedin, link: '#', name: 'LinkedIn' },
-  { icon: SiGithub, link: '#', name: 'GitHub' },
-  { icon: SiX, link: '#', name: 'X (Twitter)' }
+  { icon: SiLinkedin, link: 'https://www.linkedin.com/in/maazraeen/', name: 'LinkedIn' },
+  { icon: SiGithub, link: 'https://github.com/MaazRaeen', name: 'GitHub' },
+  { icon: SiX, link: 'https://x.com/MaazRaeen42044', name: 'X (Twitter)' },
+  { icon: SiLeetcode, link: 'https://leetcode.com/u/Maaz001/', name: 'LeetCode' },
+  { icon: SiInstagram, link: 'https://www.instagram.com/Maaz__510', name: 'Instagram' }
 ];
 
 export default function Contact() {
@@ -27,10 +29,10 @@ export default function Contact() {
 
     emailjs
       .sendForm(
-        'YOUR_SERVICE_ID',
-        'YOUR_TEMPLATE_ID',
+        'service_wv0ogmi',
+        'template_c2muxkn',
         form.current!,
-        'YOUR_PUBLIC_KEY'
+        '5Z_JaR5TUW6fjrAYS'
       )
       .then(
         () => {

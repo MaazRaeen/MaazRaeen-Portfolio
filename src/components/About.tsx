@@ -1,23 +1,24 @@
 import { motion } from 'framer-motion';
-import { HiOutlineLightBulb, HiOutlinePuzzle, HiOutlineLightningBolt } from 'react-icons/hi';
+import { HiOutlinePuzzle } from 'react-icons/hi';
+import { SiReact, SiTensorflow } from 'react-icons/si';
 
 const features = [
   {
     title: 'Problem Solver',
-    description: 'I love tackling complex challenges and finding elegant solutions that are both scalable and efficient.',
+    description: 'I love tackling complex challenges using Data Structures and Algorithms to find elegant, scalable solutions.',
     icon: HiOutlinePuzzle,
     color: 'from-blue-400 to-indigo-500'
   },
   {
-    title: 'Rapid Learner',
-    description: 'The tech landscape moves fast, and so do I. I’m always diving into new frameworks and ML architectures.',
-    icon: HiOutlineLightningBolt,
+    title: 'AI & ML Enthusiast',
+    description: 'Passionate about building intelligent systems and integrating MLOps for efficient, reproducible models.',
+    icon: SiTensorflow,
     color: 'from-emerald-400 to-teal-500'
   },
   {
-    title: 'Creative Thinker',
-    description: 'I believe great code is a blend of logic and creativity, resulting in intuitive user experiences.',
-    icon: HiOutlineLightBulb,
+    title: 'Web Architect',
+    description: 'Crafting high-performance web applications using modern stacks like React and Python-based backends.',
+    icon: SiReact,
     color: 'from-amber-400 to-orange-500'
   }
 ];
@@ -35,29 +36,28 @@ export default function About() {
             transition={{ duration: 0.8 }}
           >
             <h2 className="text-4xl sm:text-5xl font-extrabold mb-8 leading-tight">
-              Crafting Digital Excellence Through <br />
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">Code & Innovation</span>
+              Bridging the Gap Between <br />
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">AI & Web Innovation</span>
             </h2>
             <p className="text-lg text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
-              I am a passionate Web Developer and Machine Learning Enthusiast based on a mission to build intelligent systems that enhance human capabilities. 
-              My journey started with a curiosity for how things work under the hood, which evolved into a full-blown obsession with building high-performance web applications.
+              I am a **B.Tech Computer Science Engineering** student at **Sharda University** (2023-2027) with a deep passion for building intelligent digital systems that solve real-world problems.
             </p>
             <p className="text-lg text-slate-600 dark:text-slate-400 mb-10 leading-relaxed">
-              With a background in both front-end aesthetics and back-end logic, I bridge the gap between design and technology. I thrive in collaborative environments where I can push the limits of what's possible.
+              My journey is fueled by a blend of core computer science principles—like Data Structures and Algorithms—and cutting-edge technologies. From developing interactive marketing dashboards to building collaborative filtering recommendation systems, I thrive on turning complex data into intuitive user experiences.
             </p>
 
             <div className="flex gap-8 items-center border-t border-slate-200 dark:border-slate-800 pt-10">
                <div>
-                  <h4 className="text-3xl font-extrabold text-primary mb-1">2+</h4>
-                  <p className="text-xs font-bold uppercase tracking-widest text-slate-500">Years Experience</p>
+                  <h4 className="text-3xl font-extrabold text-primary mb-1">5+</h4>
+                  <p className="text-xs font-bold uppercase tracking-widest text-slate-500">Core Projects</p>
                </div>
                <div>
-                  <h4 className="text-3xl font-extrabold text-secondary mb-1">15+</h4>
-                  <p className="text-xs font-bold uppercase tracking-widest text-slate-500">Projects Completed</p>
+                  <h4 className="text-3xl font-extrabold text-secondary mb-1">2+</h4>
+                  <p className="text-xs font-bold uppercase tracking-widest text-slate-500">Relevant Certifications</p>
                </div>
                <div>
                   <h4 className="text-3xl font-extrabold text-accent mb-1">10+</h4>
-                  <p className="text-xs font-bold uppercase tracking-widest text-slate-500">Hackathons</p>
+                  <p className="text-xs font-bold uppercase tracking-widest text-slate-500">Tech Stack Mastery</p>
                </div>
             </div>
           </motion.div>

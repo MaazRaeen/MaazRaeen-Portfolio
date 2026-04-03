@@ -1,11 +1,12 @@
 import { Link } from 'react-scroll';
-import { SiLinkedin, SiGithub, SiX, SiInstagram } from 'react-icons/si';
+import { SiLinkedin, SiGithub, SiX, SiInstagram, SiLeetcode } from 'react-icons/si';
 
 const socials = [
-  { icon: SiLinkedin, link: '#', name: 'LinkedIn' },
-  { icon: SiGithub, link: '#', name: 'GitHub' },
-  { icon: SiX, link: '#', name: 'X (Twitter)' },
-  { icon: SiInstagram, link: '#', name: 'Instagram' }
+  { icon: SiLinkedin, link: 'https://www.linkedin.com/in/maazraeen/', name: 'LinkedIn' },
+  { icon: SiGithub, link: 'https://github.com/MaazRaeen', name: 'GitHub' },
+  { icon: SiX, link: 'https://x.com/MaazRaeen42044', name: 'X (Twitter)' },
+  { icon: SiInstagram, link: 'https://www.instagram.com/Maaz__510', name: 'Instagram' },
+  { icon: SiLeetcode, link: 'https://leetcode.com/u/Maaz001/', name: 'LeetCode' }
 ];
 
 export default function Footer() {
